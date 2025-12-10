@@ -1,0 +1,55 @@
+ALGORITHM algorithm_name
+VAR
+    set_declarations
+BEGIN
+    DEBUT
+
+    Écrire "Entrez une phrase se terminant par un point :"
+    Lire PHRASE
+
+    SI le dernier caractère de PHRASE ≠ '.'
+        PHRASE ← PHRASE + '.'
+    FINSI
+
+    nb_caracteres ← 0
+    nb_mots ← 0
+    nb_voyelles ← 0
+
+    voyelles ← { 'a','e','i','o','u','y','A','E','I','O','U','Y' }
+
+    index ← 1
+
+    TANT QUE VRAI FAIRE
+
+        caractere ← PHRASE[index]
+        nb_caracteres ← nb_caracteres + 1
+
+        SI caractere = '.' ALORS
+            QUITTER la boucle
+        FINSI
+
+        SI caractere = ' ' ALORS
+            nb_mots ← nb_mots + 1
+        FINSI
+
+        SI caractere ∈ voyelles ALORS
+            nb_voyelles ← nb_voyelles + 1
+        FINSI
+
+        index ← index + 1
+
+    FIN TANT QUE
+
+    SI nb_caracteres > 1 ALORS
+        nb_mots ← nb_mots + 1
+    SINON
+        nb_mots ← 0
+    FINSI
+
+    Écrire "Longueur totale de la phrase : ", nb_caracteres
+    Écrire "Nombre de mots : ", nb_mots
+    Écrire "Nombre de voyelles : ", nb_voyelles
+
+FIN
+
+END
