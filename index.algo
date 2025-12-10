@@ -1,15 +1,17 @@
-ALGORITHM algorithm_name
+ALGORITHM compter_voyelles
 VAR
-    set_declarations
+    phrase : STRING
+    i, Longueur, voyelles, : INTEGER
+    caractere : CHAR
 BEGIN
-    DEBUT
 
-    Écrire "Entrez une phrase se terminant par un point :"
-    Lire PHRASE
+    write "Je suis étudiant en L2 à unchk. :"
+    read PHRASE
 
-    SI le dernier caractère de PHRASE ≠ '.'
+    IF (CHAR)≠ '.' THEN
         PHRASE ← PHRASE + '.'
-    FINSI
+    END_IF 
+       
 
     nb_caracteres ← 0
     nb_mots ← 0
@@ -19,37 +21,35 @@ BEGIN
 
     index ← 1
 
-    TANT QUE VRAI FAIRE
 
         caractere ← PHRASE[index]
         nb_caracteres ← nb_caracteres + 1
 
-        SI caractere = '.' ALORS
+        if caractere = '.' THEN
             QUITTER la boucle
-        FINSI
+        END_IF
 
-        SI caractere = ' ' ALORS
+       if caractere = ' ' THEN
             nb_mots ← nb_mots + 1
-        FINSI
+        END_IF
 
-        SI caractere ∈ voyelles ALORS
+        if caractere ∈ voyelles THEN
             nb_voyelles ← nb_voyelles + 1
-        FINSI
+        END_IF
 
         index ← index + 1
 
-    FIN TANT QUE
+    end while
 
-    SI nb_caracteres > 1 ALORS
+    if nb_caracteres > 1 THEN
         nb_mots ← nb_mots + 1
-    SINON
+    else
         nb_mots ← 0
-    FINSI
+    END_IF
 
-    Écrire "Longueur totale de la phrase : ", nb_caracteres
-    Écrire "Nombre de mots : ", nb_mots
-    Écrire "Nombre de voyelles : ", nb_voyelles
+    write "Longueur totale de la phrase : ", nb_caracteres
+    write "Nombre de mots : ", nb_mots
+    write "Nombre de voyelles : ", nb_voyelles
 
-FIN
 
 END
